@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+
+<html class="dark scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Personal Portfolio: Filmmaker × AI Creator</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=anybody:wght@100..900&amp;family=hankenGrotesk:wght@100..900&amp;family=notoSerif:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#313030",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-tertiary": "#1e2b66",
+                        "on-secondary": "#2f3131",
+                        "inverse-surface": "#e5e2e1",
+                        "on-tertiary-container": "#2e3b77",
+                        "secondary-container": "#454747",
+                        "surface-tint": "#e6c364",
+                        "primary-fixed-dim": "#e6c364",
+                        "deep-grey": "#1E1E1E",
+                        "on-tertiary-fixed": "#041451",
+                        "surface-container-low": "#1c1b1b",
+                        "on-primary": "#3d2e00",
+                        "on-surface-variant": "#d0c5b2",
+                        "on-primary-container": "#503d00",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "secondary-fixed": "#e2e2e2",
+                        "on-primary-fixed-variant": "#584400",
+                        "tertiary": "#b9c4ff",
+                        "error-container": "#93000a",
+                        "surface-dim": "#131313",
+                        "error": "#ffb4ab",
+                        "outline-variant": "#4d4637",
+                        "on-surface": "#e5e2e1",
+                        "secondary": "#c6c6c7",
+                        "surface-container-high": "#2a2a2a",
+                        "on-secondary-fixed-variant": "#454747",
+                        "ink-black": "#121212",
+                        "on-background": "#e5e2e1",
+                        "body-text": "#CCCCCC",
+                        "cinema-gold": "#c9a84c",
+                        "film-grain-tint": "rgba(255, 255, 255, 0.03)",
+                        "outline": "#99907e",
+                        "on-primary-fixed": "#241a00",
+                        "primary-fixed": "#ffe08f",
+                        "on-secondary-container": "#b4b5b5",
+                        "primary-container": "#c9a84c",
+                        "on-error": "#690005",
+                        "surface-bright": "#393939",
+                        "primary": "#e6c364",
+                        "tertiary-container": "#9ba8eb",
+                        "inverse-primary": "#755b00",
+                        "on-tertiary-fixed-variant": "#35437e",
+                        "surface-container-highest": "#353534",
+                        "tertiary-fixed": "#dde1ff",
+                        "surface-variant": "#353534",
+                        "surface-container": "#201f1f",
+                        "background": "#131313",
+                        "tertiary-fixed-dim": "#b9c3ff",
+                        "on-error-container": "#ffdad6",
+                        "surface": "#131313"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter-grid": "2rem",
+                        "unit": "8px",
+                        "margin-mobile": "1.5rem",
+                        "margin-page": "4rem"
+                    },
+                    "fontFamily": {
+                        "display-xl-mobile": ["anybody"],
+                        "body-md": ["hankenGrotesk"],
+                        "display-xl": ["anybody"],
+                        "headline-ch": ["notoSerif"],
+                        "label-sm": ["hankenGrotesk"],
+                        "headline-lg": ["anybody"]
+                    },
+                    "fontSize": {
+                        "display-xl-mobile": ["48px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "body-md": ["16px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "display-xl": ["96px", { "lineHeight": "100px", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+                        "headline-ch": ["32px", { "lineHeight": "48px", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.2em", "fontWeight": "600" }],
+                        "headline-lg": ["48px", { "lineHeight": "56px", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #121212;
+            color: #CCCCCC;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .grain-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+        }
+        
+        .stage-light {
+            background: radial-gradient(circle at 50% 50%, rgba(201, 168, 76, 0.05) 0%, rgba(18, 18, 18, 0) 70%);
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .snap-y-container {
+            height: 100vh;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            scrollbar-width: none; /* Firefox */
+        }
+        .snap-y-container::-webkit-scrollbar {
+            display: none; /* Chrome/Safari/Edge */
+        }
+
+        .snap-section {
+            min-height: 100vh;
+            scroll-snap-align: start;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Timeline Styles */
+        .timeline-line {
+            width: 1px;
+            background-color: #c9a84c;
+            position: absolute;
+            top: 0;
+            bottom: 0;
+        }
+        
+        .timeline-node {
+            width: 8px;
+            height: 8px;
+            background-color: #c9a84c;
+            position: absolute;
+            left: -3.5px;
+            transform: rotate(45deg);
+        }
+
+        .hover-glow:hover {
+            box-shadow: 0 0 15px rgba(201, 168, 76, 0.3);
+            border-color: #c9a84c;
+        }
+
+        .project-card {
+            position: relative;
+            padding: 2rem;
+            margin: -2rem;
+            border-radius: 0.5rem;
+            z-index: 1;
+            transition: all 0.3s ease;
+        }
+        
+        .project-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-color: #1a1a1a;
+            background-image: repeating-linear-gradient(45deg, #222 25%, transparent 25%, transparent 75%, #222 75%, #222), repeating-linear-gradient(45deg, #222 25%, #1a1a1a 25%, #1a1a1a 75%, #222 75%, #222);
+            background-position: 0 0, 2px 2px;
+            background-size: 4px 4px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: -1;
+            border-radius: 0.5rem;
+        }
+        
+        .project-card:hover::before {
+            opacity: 1;
+        }
+        
+        .image-placeholder {
+            background-color: #1E1E1E;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #1E1E1E;
+            transition: all 0.3s ease;
+        }
+
+        .image-placeholder::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.1'/%3E%3C/svg%3E");
+            opacity: 0.5;
+            mix-blend-mode: overlay;
+        }
+
+        .hero-text span {
+            opacity: 0;
+            display: inline-block;
+            transform: translateY(20px);
+            animation: textFadeIn 0.8s forwards;
+        }
+
+        @keyframes textFadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .draw-line {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+        }
+    </style>
+</head>
+<body class="bg-ink-black text-body-text font-body-md antialiased selection:bg-cinema-gold selection:text-ink-black">
+<div class="grain-overlay"></div>
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-40 flex justify-between items-center px-margin-page py-8 w-full bg-transparent mix-blend-difference">
+<a class="font-display-xl text-display-xl-mobile md:text-display-xl text-cinema-gold uppercase italic tracking-tighter" href="#">NOIR_AI</a>
+<div class="hidden md:flex gap-8">
+<a class="font-label-sm text-label-sm tracking-widest text-secondary-fixed-dim font-medium hover:text-cinema-gold hover:tracking-widest transition-all duration-700" href="#act-1">Portfolio</a>
+<a class="font-label-sm text-label-sm tracking-widest text-secondary-fixed-dim font-medium hover:text-cinema-gold hover:tracking-widest transition-all duration-700" href="#act-2">Research</a>
+<a class="font-label-sm text-label-sm tracking-widest text-secondary-fixed-dim font-medium hover:text-cinema-gold hover:tracking-widest transition-all duration-700" href="#act-3">Contact</a>
+</div>
+<a class="hidden md:block px-6 py-2 border border-cinema-gold font-label-sm text-label-sm tracking-widest uppercase hover:bg-cinema-gold hover:text-ink-black transition-colors duration-300" href="#contact">Hire</a>
+</nav>
+<!-- SideNav -->
+<nav class="fixed right-8 top-1/2 -translate-y-1/2 z-50 flex flex-col gap-6 items-center bg-transparent">
+<div class="group relative flex items-center justify-center">
+<a aria-label="Act I" class="bg-transparent border border-cinema-gold w-2 h-2 rounded-full hover:scale-125 transition-all duration-300 nav-dot" data-target="act-1" href="#act-1"></a>
+<span class="absolute right-8 opacity-0 group-hover:opacity-100 group-hover:block transition-opacity duration-300 font-label-sm text-label-sm uppercase tracking-widest text-cinema-gold whitespace-nowrap">Act I</span>
+</div>
+<div class="group relative flex items-center justify-center">
+<a aria-label="Act II" class="bg-transparent border border-cinema-gold w-2 h-2 rounded-full hover:scale-125 transition-all duration-300 nav-dot" data-target="act-2" href="#act-2"></a>
+<span class="absolute right-8 opacity-0 group-hover:opacity-100 group-hover:block transition-opacity duration-300 font-label-sm text-label-sm uppercase tracking-widest text-cinema-gold whitespace-nowrap">Act II</span>
+</div>
+<div class="group relative flex items-center justify-center">
+<a aria-label="Act III" class="bg-transparent border border-cinema-gold w-2 h-2 rounded-full hover:scale-125 transition-all duration-300 nav-dot" data-target="act-3" href="#act-3"></a>
+<span class="absolute right-8 opacity-0 group-hover:opacity-100 group-hover:block transition-opacity duration-300 font-label-sm text-label-sm uppercase tracking-widest text-cinema-gold whitespace-nowrap">Act III</span>
+</div>
+</nav>
+<main class="snap-y-container">
+<!-- Hero Section -->
+<section class="snap-section px-margin-mobile md:px-margin-page relative" id="hero">
+<div class="stage-light"></div>
+<div class="max-w-7xl mx-auto w-full z-10 flex flex-col justify-center h-full">
+<h1 class="hero-text font-display-xl text-display-xl-mobile md:text-display-xl text-on-surface mb-6">
+<span style="animation-delay: 0.3s">L</span><span style="animation-delay: 0.6s">i</span><span style="animation-delay: 0.9s">g</span><span style="animation-delay: 1.2s">h</span><span style="animation-delay: 1.5s">t</span><span style="animation-delay: 1.8s">.</span>
+<br/>
+<span style="animation-delay: 2.1s">C</span><span style="animation-delay: 2.4s">o</span><span style="animation-delay: 2.7s">d</span><span style="animation-delay: 3.0s">e</span><span style="animation-delay: 3.3s">.</span>
+<br/>
+<span style="animation-delay: 3.6s">S</span><span style="animation-delay: 3.9s">t</span><span style="animation-delay: 4.2s">o</span><span style="animation-delay: 4.5s">r</span><span style="animation-delay: 4.8s">y</span><span style="animation-delay: 5.1s">.</span>
+</h1>
+<p class="font-label-sm text-label-sm text-cinema-gold uppercase tracking-[0.3em] mt-8" style="opacity: 0; animation: textFadeIn 1s forwards 6s;">Filmmaker × AI Creator</p>
+</div>
+</section>
+<!-- Act I: Work -->
+<section class="snap-section px-margin-mobile md:px-margin-page relative py-32" id="act-1">
+<div class="stage-light opacity-50"></div>
+<div class="max-w-7xl mx-auto w-full z-10 grid grid-cols-1 md:grid-cols-2 gap-16 relative">
+<div class="absolute left-1/2 top-0 bottom-0 -translate-x-1/2 hidden md:block w-px bg-surface-container-high"></div>
+<!-- Film Timeline -->
+<div class="relative pl-8 md:pl-0 md:pr-16 text-right-md flex flex-col items-end gap-32 pt-16">
+<div class="timeline-line hidden md:block" style="right: -1px;"></div>
+<div class="w-full text-left md:text-right relative">
+<div class="timeline-node top-8 right-[-5px] hidden md:block"></div>
+<h2 class="font-headline-ch text-headline-ch text-on-surface mb-2">Image Era</h2>
+<p class="font-label-sm text-label-sm text-secondary-fixed-dim uppercase tracking-widest mb-8">Film Works</p>
+<div class="group cursor-pointer project-card">
+<h3 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface group-hover:text-cinema-gold transition-colors duration-300 relative z-10">The Neon Void</h3>
+<p class="text-secondary-fixed-dim mt-2 mb-4 relative z-10">Short Film, 2021</p>
+<div class="image-placeholder w-full aspect-video hover-glow opacity-0 h-0 overflow-hidden group-hover:opacity-100 group-hover:h-auto group-hover:mt-4 transition-all duration-500 relative z-10">
+<span class="material-symbols-outlined text-cinema-gold text-4xl" data-icon="videocam">videocam</span>
+</div>
+</div>
+</div>
+</div>
+<!-- AI Timeline -->
+<div class="relative pl-8 md:pl-16 flex flex-col items-start gap-32 pt-48">
+<div class="timeline-line left-0 hidden md:block"></div>
+<div class="w-full relative">
+<div class="timeline-node top-8 left-[-4px] hidden md:block"></div>
+<h2 class="font-headline-ch text-headline-ch text-on-surface mb-2">Intelligence Era</h2>
+<p class="font-label-sm text-label-sm text-secondary-fixed-dim uppercase tracking-widest mb-8">AI Works</p>
+<div class="group cursor-pointer project-card">
+<h3 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface group-hover:text-cinema-gold transition-colors duration-300 relative z-10">Neural Synthesis</h3>
+<p class="text-secondary-fixed-dim mt-2 mb-4 relative z-10">Generative Model, 2023</p>
+<div class="image-placeholder w-full aspect-[4/5] hover-glow opacity-0 h-0 overflow-hidden group-hover:opacity-100 group-hover:h-auto group-hover:mt-4 transition-all duration-500 relative z-10">
+<span class="material-symbols-outlined text-cinema-gold text-4xl" data-icon="memory">memory</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Transition I -->
+<section class="snap-section bg-ink-black flex items-center justify-center px-margin-mobile md:px-margin-page">
+<blockquote class="text-center max-w-4xl">
+<p class="font-headline-ch text-headline-ch text-cinema-gold italic">"Every frame is a decision. Every model is a frame."</p>
+</blockquote>
+</section>
+<!-- Act II: Learn -->
+<section class="snap-section px-margin-mobile md:px-margin-page relative" id="act-2">
+<div class="max-w-7xl mx-auto w-full z-10 flex flex-col items-center justify-center h-full">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-16 text-center">舵化的券倲</h2>
+<div class="w-full max-w-3xl aspect-video border border-surface-container-high relative flex items-center justify-center mb-16 image-placeholder overflow-hidden">
+<svg class="absolute inset-0 w-full h-full" preserveaspectratio="xMidYMid meet" viewbox="0 0 100 100">
+<path class="draw-line" d="M50 100 L50 60 L20 30 M50 60 L80 30 M50 60 L50 20" fill="none" stroke="#c9a84c" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"></path>
+</svg>
+<p class="absolute bottom-4 font-label-sm text-label-sm tracking-widest text-secondary-fixed-dim uppercase z-10 bg-[#121212] px-4 py-1">Creative × Technical</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12 w-full max-w-3xl" id="stats-container">
+<div class="text-center border border-deep-grey p-8 hover-glow transition-all duration-300 bg-deep-grey">
+<div class="font-display-xl text-headline-lg md:text-display-xl text-cinema-gold mb-2 stat-counter" data-suffix="k+" data-target="20000">0</div>
+<p class="font-label-sm text-label-sm tracking-widest text-secondary-fixed-dim uppercase">Frames Annotated</p>
+</div>
+<div class="text-center border border-deep-grey p-8 hover-glow transition-all duration-300 bg-deep-grey">
+<div class="font-display-xl text-headline-lg md:text-display-xl text-cinema-gold mb-2 stat-counter" data-suffix="+" data-target="50">0</div>
+<p class="font-label-sm text-label-sm tracking-widest text-secondary-fixed-dim uppercase">Projects Directed</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Act III: Live & Footer -->
+<section class="snap-section px-margin-mobile md:px-margin-page relative pt-32 pb-16 justify-between flex-col" id="act-3">
+<div class="max-w-7xl mx-auto w-full z-10 grid grid-cols-1 md:grid-cols-12 gap-16 mb-auto pt-16">
+<div class="md:col-span-5 flex flex-col justify-center">
+<h2 class="font-headline-ch text-headline-ch text-on-surface mb-8">刵色</h2>
+<div class="space-y-6 font-body-md text-secondary-fixed-dim border-l border-cinema-gold pl-6 py-2">
+<p class="text-on-surface">Precision in ambiguity.</p>
+<p>Logic serving emotion.</p>
+<p>The code is the camera.</p>
+</div>
+</div>
+<div class="md:col-span-6 md:col-start-7 grid grid-cols-2 gap-4 place-content-center">
+<div class="border border-deep-grey p-6 flex items-center justify-center hover-glow bg-[#1E1E1E]">
+<span class="font-label-sm text-label-sm text-secondary-fixed-dim uppercase tracking-widest">Obsessive</span>
+</div>
+<div class="border border-deep-grey p-6 flex items-center justify-center hover-glow bg-[#1E1E1E]">
+<span class="font-label-sm text-label-sm text-secondary-fixed-dim uppercase tracking-widest">Methodical</span>
+</div>
+<div class="border border-deep-grey p-6 flex items-center justify-center hover-glow bg-[#1E1E1E]">
+<span class="font-label-sm text-label-sm text-secondary-fixed-dim uppercase tracking-widest">Iterative</span>
+</div>
+<div class="border border-deep-grey p-6 flex items-center justify-center hover-glow bg-[#1E1E1E]">
+<span class="font-label-sm text-label-sm text-secondary-fixed-dim uppercase tracking-widest">Cinematic</span>
+</div>
+</div>
+</div>
+<!-- Footer / Contact -->
+<footer class="max-w-7xl mx-auto w-full z-10 border-t border-outline-variant pt-12 flex flex-col md:flex-row justify-between items-end gap-8 pb-8 mt-16" id="contact">
+<div>
+<p class="font-label-sm text-label-sm text-secondary-fixed-dim uppercase tracking-[0.3em] mb-4">Contact</p>
+<a class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-cinema-gold hover:text-on-surface transition-colors duration-300 block mb-2" href="mailto:hello@noir.ai">HELLO@NOIR.AI</a>
+<p class="text-secondary-fixed-dim italic font-body-md text-sm">100% chance I read it.</p>
+</div>
+<div class="text-right">
+<p class="font-label-sm text-label-sm text-secondary-fixed-dim tracking-[0.3em] uppercase max-w-[200px] md:max-w-none">
+                        © 2024 NOIR_AI. ALL RIGHTS RESERVED. ARCHIVED IN THE VOID.
+                    </p>
+<p class="text-xs text-outline mt-4">Designed in the dark. Built for the light.</p>
+</div>
+</footer>
+</section>
+</main>
+<script>
+        // Intersection Observer for Nav Highlighting
+        const sections = document.querySelectorAll('.snap-section[id]');
+        const navDots = document.querySelectorAll('.nav-dot');
+
+        const navObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.id;
+                    navDots.forEach(dot => {
+                        if(dot.getAttribute('data-target') === id) {
+                            dot.classList.remove('bg-transparent', 'border', 'border-cinema-gold', 'w-2', 'h-2', 'rounded-full');
+                            dot.classList.add('bg-cinema-gold', 'w-3', 'h-3', 'rotate-45');
+                        } else {
+                            dot.classList.remove('bg-cinema-gold', 'w-3', 'h-3', 'rotate-45');
+                            dot.classList.add('bg-transparent', 'border', 'border-cinema-gold', 'w-2', 'h-2', 'rounded-full');
+                        }
+                    });
+                }
+            });
+        }, { threshold: 0.5 });
+
+        sections.forEach(section => {
+            navObserver.observe(section);
+        });
+
+        // Intersection Observer for SVG Draw Lines
+        const drawLines = document.querySelectorAll('.draw-line');
+        const svgObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.style.transition = 'stroke-dashoffset 2.5s ease-in-out';
+                    entry.target.style.strokeDashoffset = '0';
+                    svgObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.3 });
+        
+        drawLines.forEach(line => {
+            svgObserver.observe(line);
+        });
+
+        // Intersection Observer for Odometer Stats
+        const counters = document.querySelectorAll('.stat-counter');
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    const target = entry.target;
+                    const targetValue = parseInt(target.getAttribute('data-target'));
+                    const suffix = target.getAttribute('data-suffix') || '';
+                    const duration = 2000;
+                    let start = null;
+                    
+                    const step = (timestamp) => {
+                        if (!start) start = timestamp;
+                        const progress = Math.min((timestamp - start) / duration, 1);
+                        const easeProgress = progress * (2 - progress); // ease out quad
+                        const current = Math.floor(easeProgress * targetValue);
+                        
+                        let displayValue = current;
+                        if (targetValue >= 10000 && suffix.includes('k')) {
+                            displayValue = Math.floor(current / 1000);
+                        }
+                        
+                        target.innerText = displayValue + suffix;
+                        if (progress < 1) {
+                            window.requestAnimationFrame(step);
+                        } else {
+                            target.innerText = (targetValue >= 10000 && suffix.includes('k') ? targetValue/1000 : targetValue) + suffix;
+                        }
+                    };
+                    window.requestAnimationFrame(step);
+                    counterObserver.unobserve(target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        counters.forEach(c => {
+            counterObserver.observe(c);
+        });
+    </script>
+</body></html>

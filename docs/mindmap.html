@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个人主页 · 脑图</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0d0d0d;
+    color: #ccc;
+    font-family: "PingFang SC", "Noto Serif SC", "Songti SC", serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: auto;
+  }
+
+  .map {
+    position: relative;
+    width: 900px;
+    height: 700px;
+  }
+
+  svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+
+  svg line {
+    stroke: #3a3a3a;
+    stroke-width: 1;
+    transition: stroke 0.4s;
+  }
+
+  /* 中心节点 */
+  .center {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+  }
+  .center .ring {
+    width: 110px; height: 110px;
+    border: 2px solid #c9a84c;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at center, #1a1a1a 40%, #0d0d0d 100%);
+    animation: breathe 4s ease-in-out infinite;
+  }
+  .center .label {
+    font-size: 18px;
+    font-weight: 700;
+    color: #c9a84c;
+    letter-spacing: 2px;
+    text-align: center;
+    line-height: 1.4;
+  }
+  @keyframes breathe {
+    0%, 100% { box-shadow: 0 0 20px rgba(201,168,76,0.15); }
+    50%      { box-shadow: 0 0 40px rgba(201,168,76,0.35); }
+  }
+
+  /* 子节点 - 六方向圆形排布 */
+  .node {
+    position: absolute;
+    z-index: 5;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    animation: fadeIn 0.6s forwards;
+  }
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+
+  .node .card {
+    background: #141414;
+    border: 1px solid #2a2a2a;
+    border-radius: 10px;
+    padding: 14px 18px;
+    width: 220px;
+    transition: border-color 0.4s, background 0.4s;
+  }
+  .node .card:hover {
+    border-color: #c9a84c;
+    background: #1a1a1a;
+  }
+  .node .card .title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #c9a84c;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+  .node .card .detail {
+    font-size: 12px;
+    color: #999;
+    line-height: 1.7;
+  }
+  .node .card .detail span {
+    color: #ccc;
+  }
+
+  /* 节点位置 - 六方向 */
+  .n1 { top: 12%; left: 50%; }   /* 上 */
+  .n2 { top: 28%; left: 82%; }   /* 右上 */
+  .n3 { top: 62%; left: 82%; }   /* 右下 */
+  .n4 { top: 85%; left: 50%; }   /* 下 */
+  .n5 { top: 62%; left: 18%; }   /* 左下 */
+  .n6 { top: 28%; left: 18%; }   /* 左上 */
+
+  /* 连线动画延迟 */
+  line { stroke-dasharray: 400; stroke-dashoffset: 400; animation: drawLine 1s 0.3s forwards; }
+  @keyframes drawLine { to { stroke-dashoffset: 0; } }
+
+  /* 节点动画延迟 */
+  .n1 { animation-delay: 0.15s; }
+  .n2 { animation-delay: 0.30s; }
+  .n3 { animation-delay: 0.45s; }
+  .n4 { animation-delay: 0.60s; }
+  .n5 { animation-delay: 0.75s; }
+  .n6 { animation-delay: 0.90s; }
+</style>
+</head>
+<body>
+
+<div class="map">
+
+  <!-- SVG 连线 -->
+  <svg>
+    <line x1="450" y1="84"  x2="450" y2="295" />
+    <line x1="450" y1="84"  x2="450" y2="295" />
+    <line x1="738" y1="196" x2="450" y2="295" />
+    <line x1="738" y1="434" x2="450" y2="295" />
+    <line x1="450" y1="595" x2="450" y2="295" />
+    <line x1="162" y1="434" x2="450" y2="295" />
+    <line x1="162" y1="196" x2="450" y2="295" />
+  </svg>
+
+  <!-- 中心 -->
+  <div class="center">
+    <div class="ring">
+      <div class="label">个人<br>主页</div>
+    </div>
+  </div>
+
+  <!-- N1: 核心目的 -->
+  <div class="node n1">
+    <div class="card">
+      <div class="title">🎯 核心目的</div>
+      <div class="detail">履历与经历展示，构建<span>个人品牌</span>叙事</div>
+    </div>
+  </div>
+
+  <!-- N2: 页面结构 -->
+  <div class="node n2">
+    <div class="card">
+      <div class="title">📐 页面结构</div>
+      <div class="detail"><span>三幕叙事</span>单页架构<br>Work / Learn / Live<br>纵向滚动 · 幕间金句过渡</div>
+    </div>
+  </div>
+
+  <!-- N3: 导航与跳转 -->
+  <div class="node n3">
+    <div class="card">
+      <div class="title">🧭 导航与跳转</div>
+      <div class="detail">右侧<span>悬浮三点</span><br>当前幕高亮 · 半透明隐退<br>平滑锚点跳转</div>
+    </div>
+  </div>
+
+  <!-- N4: 交互效果 -->
+  <div class="node n4">
+    <div class="card">
+      <div class="title">✨ 交互效果</div>
+      <div class="detail">Hero 标题<span>逐字淡入</span><br>300ms 间隔 · 安静进场<br>滚动吸附 · 克制动效</div>
+    </div>
+  </div>
+
+  <!-- N5: 配色方案 -->
+  <div class="node n5">
+    <div class="card">
+      <div class="title">🎨 配色方案</div>
+      <div class="detail">背景 <span>墨黑 / 深灰</span><br>强调 <span>灯光金</span> #c9a84c<br>正文 <span>浅灰</span> · 克制对比</div>
+    </div>
+  </div>
+
+  <!-- N6: 视觉风格 -->
+  <div class="node n6">
+    <div class="card">
+      <div class="title">🎬 视觉风格</div>
+      <div class="detail"><span>暗调基底</span> + 金色点缀<br>衬线体标题 · 无衬线正文<br>灵感：影院光感</div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
